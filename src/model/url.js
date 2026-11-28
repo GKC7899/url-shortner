@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
  const url_schema= new mongoose.Schema({
  	slug:{type:String,required:true,unique:true},
  	longurl:{type:String,required:true},
- 	userid:{type:mongoose.Types.ObjectId,ref:'user',required:true},
+ 	userid:{type:mongoose.Schema.Types.ObjectId,ref:'user',required:true},
  	createdAt:{type:Date,default: Date.now},
  	
  		  analytics: [

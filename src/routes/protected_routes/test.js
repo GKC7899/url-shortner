@@ -1,11 +1,7 @@
-import express from 'express';
-import authenticate from '../../authenticate.js';
-const router=express.Router();
+import express from "express";
+import authenticate from "../../authenticate.js";
+const router = express.Router();
 
-router.get('/',authenticate,(req,res)=>{
-	console.log('jwt successfull');
-	res.send('jwt successfull');
-	});
-	
+router.get("/", authenticate, (req, res) => res.send("jwt successful"));
+
 export default router;
-	

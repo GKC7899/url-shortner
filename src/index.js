@@ -1,33 +1,22 @@
-import express from "express";
+import dotenv from "dotenv";
 import mongoose from "mongoose";
-import bcrypt from "bcryptjs";
-import jwt from 'jsonwebtoken';
-import dotenv from 'dotenv';
-import {user} from './model/user.js';
-import register from './routes/public_routes/register.js';
-import login from './routes/public_routes/login.js';
-import test from './routes/protected_routes/test.js';
-import create_slug from './routes/protected_routes/create_slug.js';
-import redirect from './routes/public_routes/redirect.js';
-const app=express();
 dotenv.config();
-app.use(express.json());
-app.use('/register',register);
-app.use('/login',login);	
-app.use('/test',test);	
-app.use('/url',create_slug);
-app.use('/',redirect);
-//console.log("process.env.MONGO_URL");
+import app from "./app.js";
 
-mongoose.connect(process.env.MONGO_URL,{
-	useNewUrlParser:true,
-	useUnifiedTopology:true
-	})
-	.then(()=>console.log("connected to mongo")).
-	catch((err)=>console.error("connection failed",err));
-	
-	
-app.listen(8080,()=>{
-	console.log("listening on port 8080");
-	});
-	
+if (!process.env.MONGO_URL || !process.env.JWT_KEY) {
+  console.error("Missing MONGO_URL or JWT_KEY. Copy .env.example to .env and fill it in.");
+  process.exit(1);
+}
+
+const port = process.env.PORT || 8080;
+
+mongoose
+  .connect(process.env.MONGO_URL)
+  .then(() => {
+    console.log("connected to mongo");
+    app.listen(port, () => console.log(`listening on http://localhost:${port}`));
+  })
+  .catch((err) => {
+    console.error("connection failed", err.message);
+    process.exit(1);
+  });

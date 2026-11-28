@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shortly - URL Shortener</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>🔗 Shortly</h1>
+    <div id="userbox" hidden>
+      <span id="whoami"></span>
+      <button id="logout" class="ghost">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="msg" role="status"></p>
+
+    <!-- Auth -->
+    <section id="auth" class="card">
+      <div class="tabs">
+        <button id="tab-login" class="active">Log in</button>
+        <button id="tab-register">Register</button>
+      </div>
+      <form id="auth-form">
+        <label>Username <input id="username" required autocomplete="username"></label>
+        <label>Password <input id="password" type="password" required minlength="6" autocomplete="current-password"></label>
+        <button type="submit" id="auth-submit">Log in</button>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <div id="dashboard" hidden>
+      <section class="card">
+        <h2>Create a short link</h2>
+        <form id="create-form" class="row">
+          <input id="longurl" placeholder="https://example.com/very/long/link" required>
+          <input id="slug" placeholder="custom-slug" required pattern="[A-Za-z0-9_\-]{1,40}" title="Letters, numbers, - and _">
+          <button type="submit">Shorten</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Your links</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Short link</th><th>Destination</th><th>Clicks</th><th></th></tr></thead>
+            <tbody id="links"></tbody>
+          </table>
+        </div>
+        <p id="empty" class="muted" hidden>No links yet. Create your first one above.</p>
+      </section>
+
+      <section class="card" id="analytics" hidden>
+        <h2>Analytics: <span id="a-slug"></span></h2>
+        <p><strong id="a-clicks">0</strong> total clicks</p>
+        <div class="cols">
+          <div><h3>By device</h3><ul id="a-device"></ul></div>
+          <div><h3>By day</h3><ul id="a-day"></ul></div>
+        </div>
+        <h3>Recent clicks</h3>
+        <ul id="a-recent" class="muted"></ul>
+      </section>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
